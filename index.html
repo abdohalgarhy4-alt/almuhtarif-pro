@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#F5B800" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>المحترف V1 PRO — إدارة المجموعات والطلاب</title>
+<style>
+  :root {
+    --bg-app: #12161F;
+    --bg-card: #1A1F2B;
+    --bg-input: #232936;
+    --bg-elevated: #283040;
+    --text-main: #F3F4F6;
+    --text-muted: #9CA3AF;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --gold: #F5B800;
+    --gold-hover: #E0A800;
+    --gold-soft: rgba(245, 184, 0, 0.14);
+    --gold-border: rgba(245, 184, 0, 0.45);
+    --gold-text-on-btn: #111318;
+    --emerald: #10B981;
+    --emerald-soft: rgba(16, 185, 129, 0.15);
+    --amber: #F59E0B;
+    --amber-soft: rgba(245, 158, 11, 0.15);
+    --rose: #F43F5E;
+    --rose-soft: rgba(244, 63, 94, 0.15);
+    --sky: #38BDF8;
+    --sky-soft: rgba(56, 189, 248, 0.15);
+    --nav-bg: #161B26;
+    --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.28);
+  }
+
+  body[data-theme="emerald-gold"] {
+    --bg-app: #0C1714;
+    --bg-card: #13231E;
+    --bg-input: #1A2F28;
+    --bg-elevated: #213B32;
+    --nav-bg: #0F1D19;
+    --border-subtle: rgba(245, 184, 0, 0.12);
+  }
+
+  body[data-theme="ruby-gold"] {
+    --bg-app: #191014;
+    --bg-card: #24171D;
+    --bg-input: #301F27;
+    --bg-elevated: #3B2630;
+    --nav-bg: #1E1318;
+    --border-subtle: rgba(245, 184, 0, 0.12);
+  }
+
+  body[data-theme="ivory-light"] {
+    --bg-app: #F6F4EE;
+    --bg-card: #FFFFFF;
+    --bg-input: #EFECE4;
+    --bg-elevated: #E6E1D6;
+    --text-main: #181A1F;
+    --text-muted: #5F6572;
+    --border-subtle: rgba(17, 19, 24, 0.1);
+    --nav-bg: #FCFBF7;
+    --shadow-card: 0 6px 18px rgba(24, 26, 31, 0.06);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.5;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  button {
+    cursor: pointer;
+    border: none;
+    background: none;
+    transition: transform 0.14s ease, opacity 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  button:active { transform: scale(0.97); }
+  button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  .app-shell {
+    max-width: 720px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    background-color: var(--bg-app);
+  }
+
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    background: color-mix(in srgb, var(--nav-bg) 92%, transparent);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .brand-area { display: flex; align-items: center; gap: 10px; }
+
+  .crown-badge {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 0 16px rgba(245, 184, 0, 0.15);
+  }
+
+  .brand-title-wrap { display: flex; align-items: center; gap: 7px; }
+  .brand-title { font-size: 18px; font-weight: 800; letter-spacing: -0.2px; }
+
+  .v1-pill {
+    background: var(--gold);
+    color: var(--gold-text-on-btn);
+    font-size: 11px;
+    font-weight: 900;
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+
+  .header-actions { display: flex; align-items: center; gap: 7px; }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    position: relative;
+  }
+
+  .icon-btn:hover { border-color: var(--gold-border); }
+
+  .sync-dot {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--emerald);
+  }
+  .sync-dot.pending { background: var(--amber); }
+  .sync-dot.offline { background: var(--rose); }
+
+  .main-content { flex: 1; padding: 14px 14px 92px; }
+  .section-stack { display: flex; flex-direction: column; gap: 14px; }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: var(--shadow-card);
+  }
+  .card-gold { border-color: var(--gold-border); }
+
+  .card-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .muted { color: var(--text-muted); font-size: 13px; }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .pill-gold { background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border); }
+  .pill-emerald { background: var(--emerald-soft); color: var(--emerald); }
+  .pill-amber { background: var(--amber-soft); color: var(--amber); }
+  .pill-rose { background: var(--rose-soft); color: var(--rose); }
+  .pill-sky { background: var(--sky-soft); color: var(--sky); }
+  .pill-neutral { background: var(--bg-input); color: var(--text-muted); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px 16px;
+    border-radius: 13px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 10px; }
+  .btn-gold { background: var(--gold); color: var(--gold-text-on-btn); box-shadow: 0 4px 14px rgba(245, 184, 0, 0.25); }
+  .btn-gold:hover { background: var(--gold-hover); }
+  .btn-dark { background: var(--bg-input); color: var(--text-main); border: 1px solid var(--border-subtle); }
+  .btn-dark:hover { border-color: var(--gold-border); }
+  .btn-emerald { background: var(--emerald-soft); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.35); }
+  .btn-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245, 158, 11, 0.35); }
+  .btn-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid rgba(244, 63, 94, 0.35); }
+  .btn-block { width: 100%; }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .form-label { font-size: 13px; font-weight: 700; color: var(--text-main); }
+  .form-hint { font-size: 11.5px; color: var(--text-muted); }
+
+  .input, .select, .textarea {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 14px;
+    color: var(--text-main);
+    outline: none;
+  }
+  .input:focus, .select:focus, .textarea:focus { border-color: var(--gold); }
+  .textarea { min-height: 76px; resize: vertical; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (min-width: 560px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 480px) { .grid-3 { grid-template-columns: 1fr; } }
+
+  .stat-box {
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: 15px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: transform 0.16s ease, border-color 0.2s ease;
+  }
+  .stat-box:hover { transform: translateY(-2px); border-color: var(--gold-border); }
+  .stat-val { font-size: 20px; font-weight: 900; }
+  .stat-lbl { font-size: 12px; color: var(--text-muted); }
+
+  .progress-track {
+    width: 100%;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--bg-elevated);
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-fill { height: 100%; border-radius: 999px; background: var(--gold); transition: width 0.25s ease; }
+
+  .filter-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .chip-btn {
+    padding: 6px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--bg-input);
+    color: var(--text-muted);
+    border: 1px solid var(--border-subtle);
+  }
+  .chip-btn.active { background: var(--gold); color: var(--gold-text-on-btn); border-color: var(--gold); }
+
+  .check-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .check-row:last-child { border-bottom: none; }
+
+  .custom-check {
+    width: 22px;
+    height: 22px;
+    border-radius: 7px;
+    border: 2px solid var(--gold);
+    background: transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--gold-text-on-btn);
+  }
+  .custom-check.checked { background: var(--gold); }
+
+  .palette-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 8px; }
+  .palette-card {
+    background: var(--bg-input);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 14px;
+    padding: 12px;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .palette-card.active { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+  .dots-row { display: flex; align-items: center; gap: 6px; }
+  .color-dot { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.25); }
+
+  .item-row {
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: 15px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .item-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+  .item-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+  .empty-state {
+    text-align: center;
+    padding: 28px 16px;
+    border: 1px dashed var(--border-subtle);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 720px;
+    z-index: 45;
+    background: var(--nav-bg);
+    border-top: 1px solid var(--border-subtle);
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    padding: 6px 4px 8px;
+    backdrop-filter: blur(14px);
+  }
+  .nav-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 5px 2px;
+    border-radius: 11px;
+    color: var(--text-muted);
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+  .nav-btn .nav-icon { font-size: 17px; line-height: 1; }
+  .nav-btn.active { color: var(--gold); background: var(--gold-soft); }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal-box {
+    width: 100%;
+    max-width: 520px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: var(--bg-card);
+    border: 1px solid var(--gold-border);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  }
+  .modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .modal-title { font-size: 16px; font-weight: 800; }
+
+  .toast-container {
+    position: fixed;
+    top: 66px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 150;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: calc(100% - 28px);
+    max-width: 460px;
+    pointer-events: none;
+  }
+  .toast-msg {
+    background: var(--bg-elevated);
+    border: 1px solid var(--gold-border);
+    color: var(--text-main);
+    padding: 11px 14px;
+    border-radius: 13px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    pointer-events: auto;
+  }
+
+  .lock-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: var(--bg-app);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    overflow-y: auto;
+  }
+  .lock-screen.open { display: flex; }
+  .lock-card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--bg-card);
+    border: 1px solid var(--gold-border);
+    border-radius: 22px;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+  }
+  .pin-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 14px; direction: ltr; }
+  .pin-key {
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 12px 0;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-main);
+  }
+  .pin-key:hover { border-color: var(--gold-border); background: var(--bg-elevated); }
+
+  .schedule-slot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 9px 11px;
+    margin-bottom: 7px;
+  }
+
+  .fin-cal-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .fin-cal-weekdays { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 6px; text-align: center; }
+  .fin-cal-wd { font-size: 11px; font-weight: 800; color: var(--text-muted); padding: 5px 2px; background: var(--bg-input); border-radius: 8px; }
+  .fin-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .fin-cal-cell {
+    min-height: 68px;
+    background: var(--bg-input);
+    border: 1.5px solid var(--border-subtle);
+    border-radius: 12px;
+    padding: 6px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+  }
+  .fin-cal-cell.empty { background: transparent; border-color: transparent; pointer-events: none; }
+  .fin-cal-cell.has-tx { border-color: rgba(245, 184, 0, 0.35); }
+  .fin-cal-cell.selected { border-color: var(--gold); background: var(--gold-soft); box-shadow: 0 0 0 1px var(--gold); }
+  .fin-cal-cell.is-today .fin-day-num { background: var(--gold); color: var(--gold-text-on-btn); border-radius: 999px; padding: 1px 7px; }
+  .fin-day-num { font-size: 13px; font-weight: 900; }
+  .fin-day-dots { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; margin-top: 3px; }
+  .fin-dot { width: 6px; height: 6px; border-radius: 50%; }
+  .fin-day-badge { font-size: 9.5px; font-weight: 800; color: var(--text-muted); line-height: 1.1; }
+
+  .chart-bar-wrap { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .chart-bar-row { display: flex; flex-direction: column; gap: 4px; }
+  .chart-bar-label { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; }
+  .chart-bar-track { width: 100%; height: 10px; border-radius: 999px; background: var(--bg-elevated); overflow: hidden; }
+  .chart-bar-fill { height: 100%; border-radius: 999px; transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+
+  .progressive-box {
+    background: var(--bg-elevated);
+    border: 1px solid var(--gold-border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    font-size: 12.5px;
+  }
+
+  .diag-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 11px;
+    background: var(--bg-input);
+    border-radius: 11px;
+    border: 1px solid var(--border-subtle);
+    font-size: 13px;
+    margin-bottom: 7px;
+  }
+
+  @media print {
+    .top-header, .bottom-nav, .no-print, .modal-backdrop:not(#print-preview-modal) { display: none !important; }
+    #print-preview-modal { position: static !important; display: block !important; background: #FFFFFF !important; padding: 0 !important; }
+    #print-preview-modal .modal-box { max-width: 100% !important; max-height: none !important; box-shadow: none !important; border: none !important; padding: 0 !important; background: #FFFFFF !important; }
+    #print-preview-modal .modal-head, #print-preview-modal .modal-box > div:last-child { display: none !important; }
+    body, .app-shell { background: #FFFFFF !important; color: #111318 !important; max-width: 100% !important; }
+    .main-content { padding: 0 !important; }
+    .card, .item-row, .stat-box { background: #FFFFFF !important; color: #111318 !important; border: 1px solid #CBD5E1 !important; box-shadow: none !important; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="app-shell" id="app-shell">
+  <header class="top-header">
+    <div class="brand-area">
+      <div class="crown-badge">👑</div>
+      <div class="brand-title-wrap">
+        <span class="brand-title">المحترف</span>
+        <span class="v1-pill">V1 PRO</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="btn-lock" title="قفل التطبيق الآن" onclick="lockApp()">🔒</button>
+      <button class="icon-btn" id="btn-sync" title="مزامنة Firebase السحابية" onclick="manualFirebaseSync()">
+        ☁️
+        <span class="sync-dot" id="sync-status-dot"></span>
+      </button>
+      <button class="icon-btn" id="btn-palette" title="تبديل الثيم" onclick="cyclePalette()">🎨</button>
+      <button class="icon-btn" id="btn-mode" title="تبديل داكن / فاتح" onclick="toggleLightDark()">🌗</button>
+    </div>
+  </header>
+
+  <main class="main-content" id="main-view"></main>
+
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="nav-btn active" data-tab="home" onclick="switchTab('home')"><span class="nav-icon">🏠</span><span>الرئيسية</span></button>
+    <button class="nav-btn" data-tab="groups" onclick="switchTab('groups')"><span class="nav-icon">👥</span><span>المجموعات</span></button>
+    <button class="nav-btn" data-tab="schedule" onclick="switchTab('schedule')"><span class="nav-icon">📅</span><span>الجدول</span></button>
+    <button class="nav-btn" data-tab="students" onclick="switchTab('students')"><span class="nav-icon">🎓</span><span>الطلاب</span></button>
+    <button class="nav-btn" data-tab="attendance" onclick="switchTab('attendance')"><span class="nav-icon">📋</span><span>الحضور</span></button>
+    <button class="nav-btn" data-tab="finance" onclick="switchTab('finance')"><span class="nav-icon">💰</span><span>المالية</span></button>
+    <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')"><span class="nav-icon">⚙️</span><span>الإعدادات</span></button>
+  </nav>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<div class="modal-backdrop" id="form-modal" onclick="backdropClose(event, 'form-modal')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <div class="modal-title" id="form-modal-title">نموذج</div>
+      <button class="icon-btn" onclick="closeModal('form-modal')">✕</button>
+    </div>
+    <div id="form-modal-body"></div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="print-preview-modal" style="z-index: 92;" onclick="backdropClose(event, 'print-preview-modal')">
+  <div class="modal-box" style="max-width: 680px;" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <div class="modal-title" id="print-preview-title">🖨️ معاينة التقرير للطباعة</div>
+      <button type="button" class="icon-btn" onclick="closeModal('print-preview-modal')">✕</button>
+    </div>
+    <div id="print-preview-body" style="background: #FFFFFF; color: #111827; border-radius: 12px; padding: 16px; margin-bottom: 14px; direction: rtl; font-size: 13px; line-height: 1.6;"></div>
+    <div style="display: flex; gap: 10px;">
+      <button type="button" class="btn btn-dark" style="flex: 1;" onclick="closeModal('print-preview-modal')">إغلاق</button>
+      <button type="button" class="btn btn-gold" style="flex: 1;" onclick="triggerDirectPrintFromPreview()">🖨️ طباعة / حفظ PDF الآن</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="confirm-modal" style="z-index: 95;" onclick="backdropClose(event, 'confirm-modal')">
+  <div class="modal-box" style="max-width: 420px; border-color: rgba(244, 63, 94, 0.55);" onclick="event.stopPropagation()">
+    <div class="modal-head">
+      <div class="modal-title" id="confirm-modal-title" style="color: #fb7185;">⚠️ تأكيد الحذف</div>
+      <button type="button" class="icon-btn" onclick="closeModal('confirm-modal')">✕</button>
+    </div>
+    <div id="confirm-modal-message" style="font-size: 14px; line-height: 1.7; margin-bottom: 18px;"></div>
+    <div style="display: flex; gap: 10px;">
+      <button type="button" class="btn btn-dark" style="flex: 1;" onclick="closeModal('confirm-modal')">إلغاء وتراجع</button>
+      <button type="button" class="btn btn-rose" style="flex: 1;" id="confirm-modal-exec-btn">🗑️ نعم، تأكيد الحذف</button>
+    </div>
+  </div>
+</div>
+
+<div class="lock-screen" id="lock-screen">
+  <div class="lock-card">
+    <div class="crown-badge" style="margin:0 auto 10px; width:52px; height:52px; font-size:26px;">🔐</div>
+    <h2 style="font-size:18px; font-weight:800; margin-bottom:4px;">التطبيق مقفل برمز PIN</h2>
+    <p class="muted" style="margin-bottom:12px;">أدخل رمز PIN المكون من 4 أرقام للمتابعة (الافتراضي: 1234)</p>
+    <div class="form-group" style="margin-bottom:8px;">
+      <input type="password" inputmode="numeric" maxlength="4" id="unlock-pin-input" class="input" style="text-align:center; font-size:22px; font-weight:900; letter-spacing:10px;" placeholder="••••" oninput="if(this.value.length===4) unlockApp()" onkeydown="if(event.key==='Enter') unlockApp()" />
+    </div>
+    <div class="pin-keypad">
+      <button type="button" class="pin-key" onclick="appendPinDigit('1')">1</button>
+      <button type="button" class="pin-key" onclick="appendPinDigit('2')">2</button>
+      <button type="button" class="pin-key" onclick="appendPinDigit('3')">3</button>
+      <button type="button" class="pin-key" onclick="appendPinDigit('4')">4</button>
+      <button type="button" class="pin-key" onclick="appendPinDigit('5')">5</button>
+      <button type="button" class="pin-key" onclick="appendPinDigit('6')">6</button>
+      <button type="button" class="pin-key" onclick="appendPinDigit('7')">7</button>
+      <button type="button" class="pin-key" onclick="appendPinDigit('8')">8</button>
+      <button type="button" class="pin-key" onclick="appendPinDigit('9')">9</button>
+      <button type="button" class="pin-key" style="color:var(--rose); font-size:14px;" onclick="clearPinDigits()">مسح</button>
+      <button type="button" class="pin-key" onclick="appendPinDigit('0')">0</button>
+      <button type="button" class="pin-key" style="color:var(--gold); font-size:15px;" onclick="backspacePinDigit()">⌫</button>
+    </div>
+    <button type="button" class="btn btn-gold btn-block" onclick="unlockApp()">🔓 فتح التطبيق</button>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = "AL_MUHTARIF_V1_PRO_DATA";
+const QUEUE_STORAGE_KEY = "AL_MUHTARIF_PENDING_QUEUE_V1";
+const FIREBASE_BACKUP_PATH = "almuhtarif_v1/backup.json";
+const DAYS_AR = ["السبت", "الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة"];
+const JS_DAY_TO_AR = ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس", "الجمعة", "السبت"];
+
+const PALETTES = [
+  { id: "royal-dark", label: "ملكي داكن", mode: "dark", dots: ["#F5B800", "#1A1F2B", "#12161F"] },
+  { id: "emerald-gold", label: "زمردي ذهبي", mode: "dark", dots: ["#F5B800", "#13231E", "#0C1714"] },
+  { id: "ivory-light", label: "عاجي فاتح", mode: "light", dots: ["#F5B800", "#EFECE4", "#FFFFFF"] },
+  { id: "ruby-gold", label: "ياقوتي ذهبي", mode: "dark", dots: ["#F5B800", "#24171D", "#191014"] }
+];
+
+const GOLD_SHADES = [
+  { hex: "#F5B800", label: "ذهبي كلاسيكي (#F5B800)" },
+  { hex: "#EAB308", label: "ذهبي شمسي (#EAB308)" },
+  { hex: "#D97706", label: "عنبر ذهبي (#D97706)" },
+  { hex: "#FACC15", label: "ذهبي مشرق (#FACC15)" }
+];
+
+function safeGetStorage(key) {
+  try { return window.localStorage.getItem(key); } catch (e) { return null; }
+}
+function safeSetStorage(key, val) {
+  try { window.localStorage.setItem(key, val); } catch (e) {}
+}
+
+function todayISO() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+function currentMonthYM() { return todayISO().slice(0, 7); }
+function uid(prefix = "id") { return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`; }
+function escapeHtml(s) {
+  return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function formatMoney(n) { return `${Number(n || 0).toLocaleString("ar-EG", { maximumFractionDigits: 2 })} ج.م`; }
+function buildWhatsAppLink(phoneRaw, msg) {
+  let clean = String(phoneRaw || "").replace(/[^0-9]/g, "");
+  if (!clean) return "";
+  if (clean.startsWith("00")) clean = clean.slice(2);
+  else if (clean.length === 11 && clean.startsWith("01")) clean = "2" + clean;
+  return `https://wa.me/${clean}?text=${encodeURIComponent(msg)}`;
+}
+
+/* SHA-256 PIN Hashing (with deterministic fallback) */
+async function hashPin(pin) {
+  const clean = String(pin || "").trim();
+  if (window.crypto && crypto.subtle && window.TextEncoder) {
+    try {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("MUHTARIF_SALT_" + clean));
+      return "sha256:" + Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,"0")).join("");
+    } catch (e) {}
+  }
+  let h = 2166136261;
+  const s = "MUHTARIF_SALT_" + clean;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return "fb:" + (h >>> 0).toString(16);
+}
+
+function createEmptyState() {
+  return {
+    meta: {
+      teacherName: "",
+      backupEmail: "",
+      firebaseDbUrl: "",
+      firebaseAuthToken: "",
+      firebaseSyncKey: "default",
+      pinHash: "",
+      pinLockEnabled: false,
+      autoLockOnStartup: false,
+      isLocked: false,
+      themeMode: "dark",
+      paletteId: "royal-dark",
+      goldHex: "#F5B800",
+      notifEnabled: true,
+      notifReminders: true,
+      autoFirebaseSync: false,
+      lastBackupAt: null,
+      lastSyncStatus: "جاهز للعمل أوفلاين — أدخل رابط Firebase Realtime Database للتفعيل",
+      pendingQueueCount: 0
+    },
+    groups: [],
+    students: [],
+    attendance: [],
+    transactions: [],
+    notificationsLog: []
+  };
+}
+
+let state = loadState();
+let activeTab = "home";
+let pendingConfirmAction = null;
+let isFirebaseBusy = false;
+
+function loadState() {
+  try {
+    const raw = safeGetStorage(STORAGE_KEY);
+    if (!raw) return createEmptyState();
+    const parsed = JSON.parse(raw);
+    const base = createEmptyState();
+    return {
+      ...base,
+      ...parsed,
+      meta: { ...base.meta, ...(parsed.meta || {}) },
+      groups: Array.isArray(parsed.groups) ? parsed.groups : [],
+      students: Array.isArray(parsed.students) ? parsed.students : [],
+      attendance: Array.isArray(parsed.attendance) ? parsed.attendance : [],
+      transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+      notificationsLog: Array.isArray(parsed.notificationsLog) ? parsed.notificationsLog : []
+    };
+  } catch (e) {
+    return createEmptyState();
+  }
+}
+
+function saveState(triggerSync = true) {
+  safeSetStorage(STORAGE_KEY, JSON.stringify(state));
+  updateSyncIndicator();
+  if (triggerSync && state.meta.autoFirebaseSync && state.meta.firebaseDbUrl && navigator.onLine) {
+    uploadBackupToFirebase(false).catch(() => {});
+  }
+}
+
+function getGroupName(id) {
+  const g = state.groups.find(x => x.id === id);
+  return g ? g.name : "بدون مجموعة";
+}
+function getStudentName(id) {
+  const s = state.students.find(x => x.id === id);
+  return s ? s.name : "طالب محذوف";
+}
+function getEffectiveStudentBilling(st) {
+  const grp = st && st.groupId ? state.groups.find(g => g.id === st.groupId) : null;
+  const billingType = (st && st.billingType) ? st.billingType : (grp && grp.billingType ? grp.billingType : "monthly");
+  const fee = (st && st.fee !== undefined && st.fee !== null && st.fee !== "") ? Number(st.fee) : (grp ? Number(grp.fee || 0) : 0);
+  return { billingType, fee, groupName: grp ? grp.name : "بدون مجموعة", group: grp };
+}
+
+/* === Progressive Per-Session Billing for Monthly Students === */
+function countGroupScheduledSessionsInMonth(group, yearMonth) {
+  const sched = group && Array.isArray(group.schedule) ? group.schedule : [];
+  if (sched.length === 0) return 8;
+  const [yStr, mStr] = String(yearMonth || currentMonthYM()).split("-");
+  const y = Number(yStr), m = Number(mStr);
+  const daysInMonth = new Date(y, m, 0).getDate();
+  let total = 0;
+  for (let d = 1; d <= daysInMonth; d++) {
+    const arDay = JS_DAY_TO_AR[new Date(y, m - 1, d).getDay()];
+    sched.forEach(sl => {
+      if (String(sl.day || "").trim() === arDay) total++;
+    });
+  }
+  return Math.max(1, total);
+}
+
+function getMonthlyProgressiveSummary(studentId, yearMonth = currentMonthYM()) {
+  const st = state.students.find(s => s.id === studentId);
+  if (!st) return null;
+  const billing = getEffectiveStudentBilling(st);
+  if (billing.billingType !== "monthly") return null;
+  const totalSessions = countGroupScheduledSessionsInMonth(billing.group, yearMonth);
+  const monthlyFee = Number(billing.fee || 0);
+  const sessionShare = monthlyFee > 0 ? Math.round((monthlyFee / totalSessions) * 100) / 100 : 0;
+
+  const monthAtt = state.attendance
+    .filter(a => a.studentId === studentId && (a.date || "").startsWith(yearMonth) && (a.status === "present" || a.status === "late"))
+    .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+
+  const accruedCount = monthAtt.length;
+  const accruedDue = state.transactions
+    .filter(t => t.studentId === studentId && t.type === "due" && t.progressiveMonthly && (t.date || "").startsWith(yearMonth))
+    .reduce((sum, t) => sum + Number(t.amount || 0), 0);
+
+  const remainingToAccrue = Math.max(0, Math.round((monthlyFee - accruedDue) * 100) / 100);
+  const pct = totalSessions > 0 ? Math.min(100, Math.round((accruedCount / totalSessions) * 100)) : 0;
+  return { totalSessions, monthlyFee, sessionShare, accruedCount, accruedDue: Math.round(accruedDue * 100) / 100, remainingToAccrue, pct };
+}
+
+function recomputeProgressiveMonthlyDues(studentId, yearMonth = currentMonthYM()) {
+  const st = state.students.find(s => s.id === studentId);
+  if (!st) return;
+  const billing = getEffectiveStudentBilling(st);
+  const prefix = `prog_due_${studentId}_${yearMonth}_`;
+  state.transactions = state.transactions.filter(t => !(t.studentId === studentId && String(t.id || "").startsWith(prefix)));
+
+  if (billing.billingType !== "monthly" || Number(billing.fee || 0) <= 0) return;
+  const totalSessions = countGroupScheduledSessionsInMonth(billing.group, yearMonth);
+  const monthlyFee = Number(billing.fee);
+  const baseShare = Math.round((monthlyFee / totalSessions) * 100) / 100;
+
+  const attended = state.attendance
+    .filter(a => a.studentId === studentId && (a.date || "").startsWith(yearMonth) && (a.status === "present" || a.status === "late"))
+    .sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+
+  let running = 0;
+  attended.forEach((rec, idx) => {
+    const isLastOfMonth = (idx + 1) >= totalSessions;
+    let amt = isLastOfMonth ? Math.max(0, Math.round((monthlyFee - running) * 100) / 100) : baseShare;
+    if (running + amt > monthlyFee) amt = Math.max(0, Math.round((monthlyFee - running) * 100) / 100);
+    if (amt <= 0) return;
+    running = Math.round((running + amt) * 100) / 100;
+    state.transactions.push({
+      id: `${prefix}${rec.date}`,
+      type: "due",
+      progressiveMonthly: true,
+      monthKey: yearMonth,
+      studentId,
+      groupId: st.groupId || "",
+      amount: amt,
+      date: rec.date,
+      note: `حصة ${idx + 1}/${totalSessions} (${billing.groupName}) — اشتراك شهري تدريجي`
+    });
+  });
+}
+
+function getStudentFinancialSummary(studentId) {
+  let due = 0, paid = 0;
+  state.transactions.filter(t => t.studentId === studentId).forEach(t => {
+    const amt = Number(t.amount || 0);
+    if (t.type === "due") due += amt;
+    if (t.type === "payment") paid += amt;
+  });
+  return { due: Math.round(due * 100) / 100, paid: Math.round(paid * 100) / 100, balance: Math.round((due - paid) * 100) / 100 };
+}
+
+function getStudentAttendanceSummary(studentId) {
+  const recs = state.attendance.filter(a => a.studentId === studentId);
+  const present = recs.filter(a => a.status === "present").length;
+  const late = recs.filter(a => a.status === "late").length;
+  const absent = recs.filter(a => a.status === "absent").length;
+  const total = recs.length;
+  return { present, late, absent, total, rate: total > 0 ? Math.round(((present + late) / total) * 100) : 0 };
+}
+
+/* === Toast & Modals === */
+
+/* === System Notification & Service Worker Bridge === */
+let swRegistration = null;
+
+async function initSystemNotifications() {
+  if (!("Notification" in window)) return;
+  if ("serviceWorker" in navigator) {
+    try {
+      const swCode = `
+        self.addEventListener('install', (e) => self.skipWaiting());
+        self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+        self.addEventListener('notificationclick', (e) => {
+          e.notification.close();
+          e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+            if (list.length > 0) return list[0].focus();
+            if (self.clients.openWindow) return self.clients.openWindow('./');
+          }));
+        });
+      `;
+      const blob = new Blob([swCode], { type: "text/javascript" });
+      const swUrl = URL.createObjectURL(blob);
+      swRegistration = await navigator.serviceWorker.register(swUrl);
+    } catch (e) {
+      swRegistration = null;
+    }
+  }
+}
+
+async function requestNotificationPermissionUI() {
+  if (!("Notification" in window)) {
+    showToast("المتصفح الحالي لا يدعم إشعارات النظام", "rose");
+    return "unsupported";
+  }
+  try {
+    const res = await Notification.requestPermission();
+    state.meta.notifEnabled = (res === "granted");
+    saveState(false);
+    if (res === "granted") {
+      showToast("✅ تم تفعيل إذن إشعارات النظام!", "emerald");
+      await sendSystemNotification("المحترف V1 PRO", "تم تفعيل إشعارات الهاتف بنجاح!");
+    } else {
+      showToast("⚠️ تم رفض إذن الإشعارات — فعّله من إعدادات المتصفح", "amber");
+    }
+    if (activeTab === "settings") renderView();
+    return res;
+  } catch (e) {
+    showToast("تعذر طلب إذن الإشعارات: " + (e.message || e), "rose");
+    return "denied";
+  }
+}
+
+async function sendSystemNotification(title, body) {
+  if (!("Notification" in window)) {
+    showToast(title + ": " + body, "gold");
+    return false;
+  }
+  if (Notification.permission !== "granted") {
+    showToast("اضغط أولاً على «🔔 تفعيل إذن الإشعارات»", "amber");
+    return false;
+  }
+  const opts = {
+    body: body,
+    dir: "rtl",
+    lang: "ar",
+    vibrate: [200, 100, 200],
+    tag: "almuhtarif-" + Date.now(),
+    renotify: true
+  };
+  try {
+    if (swRegistration && swRegistration.showNotification) {
+      await swRegistration.showNotification(title, opts);
+      showToast("✅ تم إرسال إشعار فعلي لشريط النظام", "emerald");
+      return true;
+    }
+    const readyReg = ("serviceWorker" in navigator) ? await navigator.serviceWorker.getRegistration() : null;
+    if (readyReg && readyReg.showNotification) {
+      await readyReg.showNotification(title, opts);
+      showToast("✅ تم إرسال إشعار فعلي لشريط النظام", "emerald");
+      return true;
+    }
+  } catch (e) {}
+
+  try {
+    new Notification(title, opts);
+    showToast("✅ تم إرسال إشعار النظام", "emerald");
+    return true;
+  } catch (e) {
+    showToast("⚠️ المتصفح حجب الإشعار المباشر — يلزم استضافة HTTPS وملف sw.js خارجي", "amber");
+    return false;
+  }
+}
+
+function testSystemNotificationNow() {
+  sendSystemNotification(
+    "المحترف V1 PRO — إشعار تجريبي",
+    "هذا إشعار فعلي في شريط تنبيهات الهاتف. تم الاختبار بنجاح!"
+  );
+}
+
+function showToast(msg, tone = "gold") {
+  const c = document.getElementById("toast-container");
+  if (!c) return;
+  const el = document.createElement("div");
+  el.className = "toast-msg";
+  if (tone === "rose") el.style.borderColor = "var(--rose)";
+  if (tone === "emerald") el.style.borderColor = "var(--emerald)";
+  el.textContent = msg;
+  c.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; el.style.transform = "translateY(-6px)"; setTimeout(() => el.remove(), 220); }, 3400);
+}
+function openFormModal(title, html) {
+  document.getElementById("form-modal-title").textContent = title;
+  document.getElementById("form-modal-body").innerHTML = html;
+  document.getElementById("form-modal").classList.add("open");
+}
+function closeModal(id) { const el = document.getElementById(id); if (el) el.classList.remove("open"); }
+function backdropClose(ev, id) { if (ev.target && ev.target.id === id) closeModal(id); }
+function openDeleteConfirmModal({ title = "⚠️ تأكيد الحذف", message = "هل أنت متأكد؟", confirmLabel = "🗑️ نعم، تأكيد الحذف", onConfirm }) {
+  document.getElementById("confirm-modal-title").textContent = title;
+  document.getElementById("confirm-modal-message").innerHTML = message;
+  const btn = document.getElementById("confirm-modal-exec-btn");
+  btn.textContent = confirmLabel;
+  btn.onclick = () => { closeModal("confirm-modal"); if (onConfirm) onConfirm(); };
+  document.getElementById("confirm-modal").classList.add("open");
+}
+
+/* === Appearance === */
+function applyAppearance() {
+  const { themeMode, paletteId, goldHex } = state.meta;
+  document.body.setAttribute("data-theme", themeMode === "light" ? "ivory-light" : (paletteId === "ivory-light" ? "royal-dark" : paletteId));
+  const g = goldHex || "#F5B800";
+  document.documentElement.style.setProperty("--gold", g);
+  document.documentElement.style.setProperty("--gold-border", g + "73");
+  document.documentElement.style.setProperty("--gold-soft", g + "24");
+  const mt = document.querySelector('meta[name="theme-color"]');
+  if (mt) mt.setAttribute("content", g);
+  updateSyncIndicator();
+}
+function toggleLightDark() {
+  state.meta.themeMode = state.meta.themeMode === "dark" ? "light" : "dark";
+  state.meta.paletteId = state.meta.themeMode === "light" ? "ivory-light" : "royal-dark";
+  saveState(false); applyAppearance(); renderView();
+}
+function cyclePalette() {
+  const idx = PALETTES.findIndex(p => p.id === state.meta.paletteId);
+  const next = PALETTES[(idx + 1) % PALETTES.length];
+  state.meta.paletteId = next.id; state.meta.themeMode = next.mode;
+  saveState(false); applyAppearance(); renderView();
+  showToast(`الثيم: ${next.label}`);
+}
+function selectPalette(id) {
+  const p = PALETTES.find(x => x.id === id); if (!p) return;
+  state.meta.paletteId = p.id; state.meta.themeMode = p.mode;
+  saveState(false); applyAppearance(); renderView();
+}
+function updateGoldShade(hex) { state.meta.goldHex = hex; saveState(false); applyAppearance(); renderView(); }
+
+/* === PIN Lock === */
+function appendPinDigit(d) {
+  const inp = document.getElementById("unlock-pin-input");
+  if (!inp || inp.value.length >= 4) return;
+  inp.value += d;
+  if (inp.value.length === 4) setTimeout(unlockApp, 100);
+}
+function backspacePinDigit() { const i = document.getElementById("unlock-pin-input"); if (i) i.value = i.value.slice(0, -1); }
+function clearPinDigits() { const i = document.getElementById("unlock-pin-input"); if (i) i.value = ""; }
+async function lockApp() {
+  if (!state.meta.pinHash) state.meta.pinHash = await hashPin("1234");
+  state.meta.pinLockEnabled = true; state.meta.isLocked = true;
+  saveState(false);
+  document.getElementById("lock-screen").classList.add("open");
+  const i = document.getElementById("unlock-pin-input"); if (i) { i.value = ""; setTimeout(() => i.focus(), 60); }
+}
+async function unlockApp() {
+  const i = document.getElementById("unlock-pin-input");
+  const entered = (i ? i.value : "").trim();
+  const h = await hashPin(entered);
+  const expected = state.meta.pinHash || (await hashPin("1234"));
+  if (h === expected) {
+    state.meta.isLocked = false; saveState(false);
+    document.getElementById("lock-screen").classList.remove("open");
+    showToast("✅ تم فتح التطبيق بنجاح", "emerald");
+  } else {
+    showToast("❌ رمز PIN غير صحيح", "rose");
+    if (i) i.value = "";
+  }
+}
+
+/* === Firebase Realtime Database Cloud Sync === */
+function updateSyncIndicator() {
+  const dot = document.getElementById("sync-status-dot"); if (!dot) return;
+  dot.classList.remove("pending", "offline");
+  if (!navigator.onLine) dot.classList.add("offline");
+  else if (!state.meta.firebaseDbUrl) dot.classList.add("pending");
+}
+function buildBackupPayload() {
+  return {
+    app: "Al-Muhtarif V1 PRO",
+    version: "2.1-Firebase",
+    exportedAt: new Date().toISOString(),
+    teacherName: state.meta.teacherName || "",
+    backupEmail: state.meta.backupEmail || "",
+    data: {
+      groups: state.groups,
+      students: state.students,
+      attendance: state.attendance,
+      transactions: state.transactions,
+      notificationsLog: state.notificationsLog
+    }
+  };
+}
+function getFirebaseEndpoint() {
+  let base = (state.meta.firebaseDbUrl || "").trim().replace(/\/+$/, "");
+  if (!base) return "";
+  const rawKey = (state.meta.firebaseSyncKey || "default").trim();
+  const safeKey = rawKey.replace(/[.#$\[\]/]/g, "_") || "default";
+  const token = (state.meta.firebaseAuthToken || "").trim();
+  const authQuery = token ? `?auth=${encodeURIComponent(token)}` : "";
+  return `${base}/almuhtarif_backups/${encodeURIComponent(safeKey)}.json${authQuery}`;
+}
+async function uploadBackupToFirebase(showSuccessToast = true) {
+  if (!navigator.onLine) {
+    if (showSuccessToast) showToast("أنت أوفلاين — تم الحفظ محلياً فقط", "amber");
+    return false;
+  }
+  const url = getFirebaseEndpoint();
+  if (!url) {
+    if (showSuccessToast) showToast("أدخل رابط Firebase Realtime Database في الإعدادات أولاً", "rose");
+    return false;
+  }
+  if (isFirebaseBusy) return false;
+  isFirebaseBusy = true;
+  if (activeTab === "settings") renderView();
+  try {
+    const resp = await fetch(url, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(buildBackupPayload())
+    });
+    if (!resp.ok) throw new Error(`تعذر الرفع إلى Firebase (${resp.status}) — تحقق من الرابط أو قواعد الأمان`);
+    state.meta.lastBackupAt = new Date().toLocaleString("ar-EG");
+    state.meta.lastSyncStatus = `✅ تمت المزامنة السحابية عبر Firebase (${state.meta.lastBackupAt})`;
+    saveState(false);
+    if (showSuccessToast) showToast("✅ تم حفظ البيانات سحابياً في Firebase!", "emerald");
+    return true;
+  } finally {
+    isFirebaseBusy = false;
+    if (activeTab === "settings") renderView();
+  }
+}
+async function restoreBackupFromFirebase() {
+  if (!navigator.onLine) { showToast("يجب الاتصال بالإنترنت للاستعادة من Firebase", "rose"); return false; }
+  const url = getFirebaseEndpoint();
+  if (!url) { showToast("أدخل رابط Firebase Realtime Database في الإعدادات أولاً", "rose"); return false; }
+  if (isFirebaseBusy) return false;
+  isFirebaseBusy = true;
+  if (activeTab === "settings") renderView();
+  try {
+    const resp = await fetch(url, { method: "GET" });
+    if (!resp.ok) throw new Error(`فشل الاتصال بـ Firebase (${resp.status})`);
+    const remote = await resp.json();
+    if (!remote) { showToast("لا توجد نسخة احتياطية محفوظة في Firebase بهذا المفتاح بعد", "amber"); return false; }
+    const src = remote && remote.data ? remote.data : remote;
+    state.groups = Array.isArray(src.groups) ? src.groups : [];
+    state.students = Array.isArray(src.students) ? src.students : [];
+    state.attendance = Array.isArray(src.attendance) ? src.attendance : [];
+    state.transactions = Array.isArray(src.transactions) ? src.transactions : [];
+    state.notificationsLog = Array.isArray(src.notificationsLog) ? src.notificationsLog : [];
+    state.meta.lastSyncStatus = `✅ تمت الاستعادة من Firebase (${new Date().toLocaleString("ar-EG")})`;
+    saveState(false); renderView();
+    showToast("✅ تم استعادة البيانات من Firebase بنجاح!", "emerald");
+    return true;
+  } finally {
+    isFirebaseBusy = false;
+    if (activeTab === "settings") renderView();
+  }
+}
+function manualFirebaseSync() {
+  if (state.meta.firebaseDbUrl) {
+    uploadBackupToFirebase(true).catch(e => showToast(e.message, "rose"));
+  } else {
+    exportJsonBackup();
+  }
+}
+
+/* === Navigation === */
+function switchTab(tab) {
+  activeTab = tab;
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  renderView();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* === 1. HOME VIEW === */
+function renderHomeView() {
+  let totalDue = 0, totalPaid = 0, totalExpenses = 0;
+  state.transactions.forEach(t => {
+    const a = Number(t.amount || 0);
+    if (t.type === "due") totalDue += a;
+    if (t.type === "payment") totalPaid += a;
+    if (t.type === "expense") totalExpenses += a;
+  });
+  const rem = Math.max(0, totalDue - totalPaid);
+  const net = totalPaid - totalExpenses;
+  const pct = totalDue > 0 ? Math.min(100, Math.round((totalPaid / totalDue) * 100)) : 0;
+  const today = todayISO();
+  const presentToday = state.attendance.filter(a => a.date === today && (a.status === "present" || a.status === "late")).length;
+
+  return `
+    <div class="section-stack">
+      <div class="card card-gold">
+        <div class="card-header-row">
+          <div>
+            <div class="card-title">مرحباً بك ${state.meta.teacherName ? `يا ${escapeHtml(state.meta.teacherName)}` : "في المحترف V1 PRO"}</div>
+            <div class="muted">احتساب تدريجي لطلاب الشهر • قفل PIN مشفر SHA-256 • مزامنة سحابية عبر Firebase</div>
+          </div>
+          <span class="pill pill-gold">أوفلاين نشط</span>
+        </div>
+        <div class="grid-2" style="margin-top:10px;">
+          <button class="btn btn-gold" onclick="openAddGroupModal()">➕ إضافة مجموعة</button>
+          <button class="btn btn-dark" onclick="openAddStudentModal()">🎓 إضافة طالب</button>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <div class="stat-box"><span class="stat-lbl">إجمالي الطلاب</span><span class="stat-val" style="color:var(--gold);">${state.students.length}</span></div>
+        <div class="stat-box"><span class="stat-lbl">المجموعات</span><span class="stat-val">${state.groups.length}</span></div>
+        <div class="stat-box"><span class="stat-lbl">حضور اليوم</span><span class="stat-val" style="color:var(--emerald);">${presentToday}</span></div>
+        <div class="stat-box"><span class="stat-lbl">صافي الخزنة</span><span class="stat-val" style="color:${net>=0?"var(--emerald)":"var(--rose)"};">${formatMoney(net)}</span></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header-row">
+          <div class="card-title">📊 ملخص المستحقات والتحصيل</div>
+          <button class="btn btn-sm btn-dark" onclick="switchTab('finance')">إدارة المالية</button>
+        </div>
+        <div class="grid-3">
+          <div class="stat-box"><span class="stat-lbl">المستحق التراكمي</span><span class="stat-val" style="color:var(--amber); font-size:16px;">${formatMoney(totalDue)}</span></div>
+          <div class="stat-box"><span class="stat-lbl">إجمالي المحصل</span><span class="stat-val" style="color:var(--emerald); font-size:16px;">${formatMoney(totalPaid)}</span></div>
+          <div class="stat-box"><span class="stat-lbl">متبقي عند الطلاب</span><span class="stat-val" style="color:var(--rose); font-size:16px;">${formatMoney(rem)}</span></div>
+        </div>
+        <div style="margin-top:12px;">
+          <div class="card-header-row" style="margin-bottom:4px;">
+            <span class="muted">نسبة التحصيل: <strong>${pct}%</strong></span>
+            <span class="muted">المصروفات: <strong>${formatMoney(totalExpenses)}</strong></span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* === 2. GROUPS VIEW === */
+function renderGroupsView() {
+  return `
+    <div class="section-stack">
+      <div class="card card-gold">
+        <div class="card-header-row">
+          <div><div class="card-title">👥 إدارة المجموعات ومواعيدها</div><div class="muted">تُحسب حصص الشهر تلقائياً من أيام المجموعة للاحتساب التدريجي</div></div>
+          <button class="btn btn-gold" onclick="openAddGroupModal()">➕ مجموعة جديدة</button>
+        </div>
+      </div>
+      ${state.groups.length === 0 ? `<div class="card"><div class="empty-state"><div style="font-size:28px;">👥</div><div>لا توجد مجموعات مضافة بعد</div></div></div>` :
+        state.groups.map(g => {
+          const count = state.students.filter(s => s.groupId === g.id).length;
+          const slots = Array.isArray(g.schedule) ? g.schedule : [];
+          const monthCount = countGroupScheduledSessionsInMonth(g, currentMonthYM());
+          return `
+            <div class="card">
+              <div class="item-top">
+                <div>
+                  <div class="card-title">${escapeHtml(g.name)} <span class="pill pill-gold">${count} طالب</span></div>
+                  <div class="muted">نظام الدفع: <strong>${g.billingType==="per_session"?"بالحصة":"بالشهر"}</strong> • ${formatMoney(g.fee)} • حصص هذا الشهر: <strong>${monthCount} حصة</strong></div>
+                </div>
+                <div class="item-actions">
+                  <button class="btn btn-sm btn-dark" onclick="openEditGroupModal('${g.id}')">✏️</button>
+                  <button class="btn btn-sm btn-rose" onclick="deleteGroupConfirm('${g.id}')">🗑️</button>
+                </div>
+              </div>
+              <div style="margin-top:10px;">
+                ${slots.map((sl, idx) => `<div class="schedule-slot"><div><span class="pill pill-emerald">${escapeHtml(sl.day)}</span> <strong style="margin-right:8px;">${escapeHtml(sl.startTime||"")}</strong></div><button class="btn btn-sm btn-rose" onclick="removeScheduleSlot('${g.id}', ${idx})">حذف</button></div>`).join("")}
+                <button class="btn btn-sm btn-dark" style="margin-top:6px;" onclick="openAddSlotModal('${g.id}')">➕ إضافة يوم / توقيت</button>
+              </div>
+            </div>
+          `;
+        }).join("")}
+    </div>
+  `;
+}
+
+function buildSlotRows(slots) {
+  return slots.map(sl => `
+    <div class="schedule-slot">
+      <div class="grid-2" style="flex:1; gap:8px;">
+        <select class="select slot-day">${DAYS_AR.map(d => `<option value="${d}" ${sl.day===d?"selected":""}>${d}</option>`).join("")}</select>
+        <input type="time" class="input slot-start" value="${escapeHtml(sl.startTime||"16:00")}" />
+      </div>
+      <button type="button" class="btn btn-sm btn-rose" onclick="this.parentElement.remove()">✕</button>
+    </div>
+  `).join("");
+}
+function openAddGroupModal() {
+  openFormModal("إضافة مجموعة جديدة", `
+    <form onsubmit="saveGroupForm(event, null)">
+      <div class="form-group"><label class="form-label">اسم المجموعة *</label><input id="grp-name" class="input" required placeholder="مثال: الصف الثالث - أ" /></div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">نظام المحاسبة</label><select id="grp-billing" class="select"><option value="monthly">بالشهر (احتساب تدريجي)</option><option value="per_session">بالحصة</option></select></div>
+        <div class="form-group"><label class="form-label">القيمة المالية (ج.م)</label><input type="number" id="grp-fee" class="input" min="0" step="0.5" value="400" /></div>
+      </div>
+      <div class="form-group">
+        <div class="card-header-row" style="margin-bottom:6px;"><label class="form-label" style="margin:0;">أيام ومواعيد المجموعة</label><button type="button" class="btn btn-sm btn-dark" onclick="appendSlotRow()">➕ يوم</button></div>
+        <div id="modal-slots-list">${buildSlotRows([{ day: "السبت", startTime: "16:00" }, { day: "الثلاثاء", startTime: "16:00" }])}</div>
+      </div>
+      <button type="submit" class="btn btn-gold btn-block">حفظ المجموعة</button>
+    </form>
+  `);
+}
+function openEditGroupModal(gid) {
+  const g = state.groups.find(x => x.id === gid); if (!g) return;
+  openFormModal("تعديل المجموعة", `
+    <form onsubmit="saveGroupForm(event, '${g.id}')">
+      <div class="form-group"><label class="form-label">اسم المجموعة *</label><input id="grp-name" class="input" required value="${escapeHtml(g.name)}" /></div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">نظام المحاسبة</label><select id="grp-billing" class="select"><option value="monthly" ${g.billingType==="monthly"?"selected":""}>بالشهر</option><option value="per_session" ${g.billingType==="per_session"?"selected":""}>بالحصة</option></select></div>
+        <div class="form-group"><label class="form-label">القيمة (ج.م)</label><input type="number" id="grp-fee" class="input" min="0" step="0.5" value="${Number(g.fee||0)}" /></div>
+      </div>
+      <div class="form-group">
+        <div class="card-header-row" style="margin-bottom:6px;"><label class="form-label" style="margin:0;">الأيام والمواعيد</label><button type="button" class="btn btn-sm btn-dark" onclick="appendSlotRow()">➕ يوم</button></div>
+        <div id="modal-slots-list">${buildSlotRows(g.schedule && g.schedule.length ? g.schedule : [{ day: "السبت", startTime: "16:00" }])}</div>
+      </div>
+      <button type="submit" class="btn btn-gold btn-block">حفظ التعديلات</button>
+    </form>
+  `);
+}
+function appendSlotRow() {
+  const c = document.getElementById("modal-slots-list"); if (!c) return;
+  const d = document.createElement("div"); d.innerHTML = buildSlotRows([{ day: "الاثنين", startTime: "17:00" }]);
+  c.appendChild(d.firstElementChild);
+}
+function saveGroupForm(ev, gid) {
+  ev.preventDefault();
+  const name = document.getElementById("grp-name").value.trim();
+  const billingType = document.getElementById("grp-billing").value;
+  const fee = Number(document.getElementById("grp-fee").value || 0);
+  const schedule = [];
+  document.querySelectorAll("#modal-slots-list .schedule-slot").forEach(row => {
+    schedule.push({ id: uid("sl"), day: row.querySelector(".slot-day").value, startTime: row.querySelector(".slot-start").value });
+  });
+  if (gid) {
+    const i = state.groups.findIndex(x => x.id === gid);
+    if (i > -1) state.groups[i] = { ...state.groups[i], name, billingType, fee, schedule };
+    state.students.filter(s => s.groupId === gid).forEach(s => recomputeProgressiveMonthlyDues(s.id, currentMonthYM()));
+  } else {
+    state.groups.push({ id: uid("grp"), name, billingType, fee, schedule });
+  }
+  saveState(); closeModal("form-modal"); renderView(); showToast("تم حفظ المجموعة", "emerald");
+}
+function openAddSlotModal(gid) {
+  openFormModal("إضافة موعد", `
+    <form onsubmit="addSingleSlot(event, '${gid}')">
+      <div class="form-group"><label class="form-label">اليوم</label><select id="ss-day" class="select">${DAYS_AR.map(d => `<option>${d}</option>`).join("")}</select></div>
+      <div class="form-group"><label class="form-label">الوقت</label><input type="time" id="ss-time" class="input" value="16:00" required /></div>
+      <button type="submit" class="btn btn-gold btn-block">إضافة</button>
+    </form>
+  `);
+}
+function addSingleSlot(ev, gid) {
+  ev.preventDefault();
+  const g = state.groups.find(x => x.id === gid); if (!g) return;
+  g.schedule = Array.isArray(g.schedule) ? g.schedule : [];
+  g.schedule.push({ id: uid("sl"), day: document.getElementById("ss-day").value, startTime: document.getElementById("ss-time").value });
+  state.students.filter(s => s.groupId === gid).forEach(s => recomputeProgressiveMonthlyDues(s.id, currentMonthYM()));
+  saveState(); closeModal("form-modal"); renderView();
+}
+function removeScheduleSlot(gid, idx) {
+  const g = state.groups.find(x => x.id === gid); if (!g) return;
+  g.schedule.splice(idx, 1);
+  state.students.filter(s => s.groupId === gid).forEach(s => recomputeProgressiveMonthlyDues(s.id, currentMonthYM()));
+  saveState(); renderView();
+}
+function deleteGroupConfirm(gid) {
+  const g = state.groups.find(x => x.id === gid); if (!g) return;
+  openDeleteConfirmModal({
+    title: "⚠️ حذف المجموعة",
+    message: `سيتم حذف المجموعة <strong>${escapeHtml(g.name)}</strong> نهائياً.`,
+    onConfirm: () => {
+      state.groups = state.groups.filter(x => x.id !== gid);
+      state.students.forEach(s => { if (s.groupId === gid) s.groupId = ""; });
+      saveState(); renderView(); showToast("تم حذف المجموعة");
+    }
+  });
+}
+
+/* === 3. SCHEDULE VIEW === */
+function renderScheduleView() {
+  const byDay = {}; DAYS_AR.forEach(d => byDay[d] = []);
+  state.groups.forEach(g => (g.schedule || []).forEach(sl => { if (byDay[sl.day]) byDay[sl.day].push({ groupId: g.id, groupName: g.name, startTime: sl.startTime, fee: g.fee, billingType: g.billingType }); }));
+  return `
+    <div class="section-stack">
+      <div class="card card-gold"><div class="card-title">📅 الجدول الأسبوعي للمجموعات</div></div>
+      ${DAYS_AR.map(d => {
+        const list = byDay[d].sort((a,b) => (a.startTime||"").localeCompare(b.startTime||""));
+        return `
+          <div class="card">
+            <div class="card-header-row"><div class="card-title">${d}</div><span class="pill ${list.length?"pill-gold":"pill-neutral"}">${list.length} موعد</span></div>
+            ${list.length===0 ? `<div class="muted">لا توجد حصص</div>` : list.map(it => `
+              <div class="schedule-slot">
+                <div><strong>${escapeHtml(it.groupName)}</strong><div class="muted">الساعة: ${escapeHtml(it.startTime||"")} • ${it.billingType==="per_session"?"بالحصة":"بالشهر"} (${formatMoney(it.fee)})</div></div>
+                <button class="btn btn-sm btn-emerald" onclick="attendanceGroupId='${it.groupId}'; switchTab('attendance');">حضور</button>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+/* === 4. STUDENTS VIEW === */
+let studentSearchQuery = "", studentGroupFilter = "all";
+function renderStudentsView() {
+  const q = studentSearchQuery.trim().toLowerCase();
+  const list = state.students.filter(s => (studentGroupFilter === "all" || s.groupId === studentGroupFilter) && (!q || (s.name||"").toLowerCase().includes(q) || (s.phone||"").includes(q)));
+  return `
+    <div class="section-stack">
+      <div class="card card-gold">
+        <div class="card-header-row">
+          <div><div class="card-title">🎓 إدارة الطلاب والتقارير</div><div class="muted">مع عرض التقدم الشهري والحصص المحتسبة لطلاب «بالشهر»</div></div>
+          <button class="btn btn-gold" onclick="openAddStudentModal()">➕ طالب</button>
+        </div>
+        <div class="grid-2">
+          <input class="input" placeholder="🔍 بحث بالاسم أو الهاتف..." value="${escapeHtml(studentSearchQuery)}" oninput="studentSearchQuery=this.value; renderView();" />
+          <select class="select" onchange="studentGroupFilter=this.value; renderView();">
+            <option value="all">كل المجموعات</option>
+            ${state.groups.map(g => `<option value="${g.id}" ${studentGroupFilter===g.id?"selected":""}>${escapeHtml(g.name)}</option>`).join("")}
+          </select>
+        </div>
+      </div>
+      ${list.length===0 ? `<div class="card"><div class="empty-state">لا يوجد طلاب</div></div>` : list.map(st => {
+        const fin = getStudentFinancialSummary(st.id);
+        const att = getStudentAttendanceSummary(st.id);
+        const b = getEffectiveStudentBilling(st);
+        const prog = getMonthlyProgressiveSummary(st.id, currentMonthYM());
+        const rem = Math.max(0, fin.balance);
+        const wa = buildWhatsAppLink(st.phone, `مرحباً، كشف الطالب (${st.name}): المستحق ${formatMoney(fin.due)}، المدفوع ${formatMoney(fin.paid)}، المتبقي ${formatMoney(rem)}.`);
+        return `
+          <div class="card">
+            <div class="item-top">
+              <div>
+                <div class="card-title">${escapeHtml(st.name)} <span class="pill pill-sky">${escapeHtml(getGroupName(st.groupId))}</span> <span class="pill pill-gold">${b.billingType==="per_session"?"بالحصة":"بالشهر"} • ${formatMoney(b.fee)}</span></div>
+                <div class="muted">${st.phone ? `هاتف: ${escapeHtml(st.phone)}` : "بدون هاتف"}</div>
+              </div>
+              <div class="item-actions">
+                <button class="btn btn-sm btn-gold" onclick="openStudentReportModal('${st.id}')">📄 تقرير</button>
+                <button class="btn btn-sm btn-dark" onclick="openEditStudentModal('${st.id}')">✏️</button>
+                <button class="btn btn-sm btn-rose" onclick="deleteStudentConfirm('${st.id}')">🗑️</button>
+              </div>
+            </div>
+            ${prog ? `
+              <div class="progressive-box">
+                <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+                  <span>📅 الشهر الحالي: <strong>${prog.accruedCount}/${prog.totalSessions} حصة</strong> (الحصة: ${formatMoney(prog.sessionShare)})</span>
+                  <span style="color:var(--gold);">المتبقي لاكتمال الشهر: <strong>${formatMoney(prog.remainingToAccrue)}</strong></span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="width:${prog.pct}%;"></div></div>
+              </div>
+            ` : ""}
+            <div class="grid-3" style="margin-top:10px;">
+              <div class="stat-box" style="padding:9px;"><span class="stat-lbl">الالتزام</span><span class="stat-val" style="font-size:15px; color:var(--emerald);">${att.rate}%</span></div>
+              <div class="stat-box" style="padding:9px;"><span class="stat-lbl">المدفوع</span><span class="stat-val" style="font-size:15px; color:var(--gold);">${formatMoney(fin.paid)}</span></div>
+              <div class="stat-box" style="padding:9px;"><span class="stat-lbl">المتبقي</span><span class="stat-val" style="font-size:15px; color:${rem>0?"var(--rose)":"var(--emerald)"};">${formatMoney(rem)}</span></div>
+            </div>
+            ${wa ? `<div class="item-actions" style="margin-top:10px;"><a class="btn btn-sm btn-emerald" href="${escapeHtml(wa)}">💬 إرسال كشف واتساب</a></div>` : ""}
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+function openAddStudentModal() {
+  openFormModal("إضافة طالب جديد", `
+    <form onsubmit="saveStudentForm(event, null)">
+      <div class="form-group"><label class="form-label">اسم الطالب *</label><input id="st-name" class="input" required /></div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">المجموعة</label><select id="st-group" class="select" onchange="syncStBill(this.value)"><option value="">بدون مجموعة</option>${state.groups.map(g => `<option value="${g.id}">${escapeHtml(g.name)}</option>`).join("")}</select></div>
+        <div class="form-group"><label class="form-label">الهاتف (اختياري)</label><input id="st-phone" class="input" /></div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">نظام المحاسبة</label><select id="st-billing" class="select"><option value="monthly">بالشهر (احتساب تدريجي)</option><option value="per_session">بالحصة</option></select></div>
+        <div class="form-group"><label class="form-label">القيمة (ج.م)</label><input type="number" id="st-fee" class="input" min="0" step="0.5" value="0" /></div>
+      </div>
+      <button type="submit" class="btn btn-gold btn-block">حفظ الطالب</button>
+    </form>
+  `);
+}
+function openEditStudentModal(sid) {
+  const st = state.students.find(x => x.id === sid); if (!st) return;
+  openFormModal("تعديل الطالب", `
+    <form onsubmit="saveStudentForm(event, '${st.id}')">
+      <div class="form-group"><label class="form-label">الاسم *</label><input id="st-name" class="input" required value="${escapeHtml(st.name)}" /></div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">المجموعة</label><select id="st-group" class="select"><option value="">بدون مجموعة</option>${state.groups.map(g => `<option value="${g.id}" ${st.groupId===g.id?"selected":""}>${escapeHtml(g.name)}</option>`).join("")}</select></div>
+        <div class="form-group"><label class="form-label">الهاتف</label><input id="st-phone" class="input" value="${escapeHtml(st.phone||"")}" /></div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">النظام</label><select id="st-billing" class="select"><option value="monthly" ${st.billingType!=="per_session"?"selected":""}>بالشهر</option><option value="per_session" ${st.billingType==="per_session"?"selected":""}>بالحصة</option></select></div>
+        <div class="form-group"><label class="form-label">القيمة (ج.م)</label><input type="number" id="st-fee" class="input" min="0" step="0.5" value="${Number(st.fee||0)}" /></div>
+      </div>
+      <button type="submit" class="btn btn-gold btn-block">حفظ التعديلات</button>
+    </form>
+  `);
+}
+function syncStBill(gid) {
+  const g = state.groups.find(x => x.id === gid); if (!g) return;
+  document.getElementById("st-billing").value = g.billingType;
+  document.getElementById("st-fee").value = Number(g.fee || 0);
+}
+function saveStudentForm(ev, sid) {
+  ev.preventDefault();
+  const name = document.getElementById("st-name").value.trim();
+  const groupId = document.getElementById("st-group").value;
+  const phone = document.getElementById("st-phone").value.trim();
+  const billingType = document.getElementById("st-billing").value;
+  const fee = Number(document.getElementById("st-fee").value || 0);
+  if (sid) {
+    const i = state.students.findIndex(x => x.id === sid);
+    if (i > -1) state.students[i] = { ...state.students[i], name, groupId, phone, billingType, fee };
+    recomputeProgressiveMonthlyDues(sid, currentMonthYM());
+  } else {
+    state.students.push({ id: uid("st"), name, groupId, phone, billingType, fee, createdAt: todayISO() });
+  }
+  saveState(); closeModal("form-modal"); renderView(); showToast("تم حفظ الطالب", "emerald");
+}
+function deleteStudentConfirm(sid) {
+  const st = state.students.find(x => x.id === sid); if (!st) return;
+  openDeleteConfirmModal({
+    title: "⚠️ حذف الطالب",
+    message: `سيتم حذف <strong>${escapeHtml(st.name)}</strong> وجميع سجلاته.`,
+    onConfirm: () => {
+      state.students = state.students.filter(x => x.id !== sid);
+      state.attendance = state.attendance.filter(a => a.studentId !== sid);
+      state.transactions = state.transactions.filter(t => t.studentId !== sid);
+      saveState(); renderView(); showToast("تم حذف الطالب");
+    }
+  });
+}
+function openStudentReportModal(sid) {
+  const st = state.students.find(x => x.id === sid); if (!st) return;
+  const fin = getStudentFinancialSummary(sid);
+  const att = getStudentAttendanceSummary(sid);
+  const prog = getMonthlyProgressiveSummary(sid, currentMonthYM());
+  openFormModal(`تقرير الطالب: ${st.name}`, `
+    <div class="section-stack">
+      <div class="item-row"><strong>المجموعة:</strong> ${escapeHtml(getGroupName(st.groupId))} • <strong>الهاتف:</strong> ${escapeHtml(st.phone||"غير مسجل")}</div>
+      ${prog ? `<div class="progressive-box"><strong>الاحتساب التدريجي للشهر:</strong> ${prog.accruedCount}/${prog.totalSessions} حصة • المستحق المحتسب: ${formatMoney(prog.accruedDue)} • المتبقي لاكتمال الشهر: ${formatMoney(prog.remainingToAccrue)}<div class="progress-track"><div class="progress-fill" style="width:${prog.pct}%;"></div></div></div>` : ""}
+      <div class="grid-3">
+        <div class="stat-box" style="padding:9px;"><span class="stat-lbl">حاضر</span><span class="stat-val" style="font-size:16px; color:var(--emerald);">${att.present}</span></div>
+        <div class="stat-box" style="padding:9px;"><span class="stat-lbl">متأخر</span><span class="stat-val" style="font-size:16px; color:var(--amber);">${att.late}</span></div>
+        <div class="stat-box" style="padding:9px;"><span class="stat-lbl">غائب</span><span class="stat-val" style="font-size:16px; color:var(--rose);">${att.absent}</span></div>
+      </div>
+      <div class="grid-3">
+        <div class="stat-box" style="padding:9px;"><span class="stat-lbl">المستحق</span><span class="stat-val" style="font-size:15px;">${formatMoney(fin.due)}</span></div>
+        <div class="stat-box" style="padding:9px;"><span class="stat-lbl">المدفوع</span><span class="stat-val" style="font-size:15px; color:var(--emerald);">${formatMoney(fin.paid)}</span></div>
+        <div class="stat-box" style="padding:9px;"><span class="stat-lbl">المتبقي</span><span class="stat-val" style="font-size:15px; color:var(--rose);">${formatMoney(Math.max(0,fin.balance))}</span></div>
+      </div>
+      <button class="btn btn-gold btn-block" onclick="window.print()">🖨️ طباعة / PDF</button>
+    </div>
+  `);
+}
+
+/* === 5. ATTENDANCE VIEW === */
+let attendanceDate = todayISO(), attendanceGroupId = "all";
+function renderAttendanceView() {
+  const list = state.students.filter(s => attendanceGroupId === "all" || s.groupId === attendanceGroupId);
+  const ym = (attendanceDate || todayISO()).slice(0, 7);
+  return `
+    <div class="section-stack">
+      <div class="card card-gold">
+        <div class="card-header-row">
+          <div><div class="card-title">📋 تسجيل الحضور (مع الاحتساب التدريجي للشهر)</div><div class="muted">تسجيل الحضور أو التأخير يضيف حصة الشهر تلقائياً، والإلغاء يعكسها فوراً</div></div>
+        </div>
+        <div class="grid-2">
+          <input type="date" class="input" value="${escapeHtml(attendanceDate)}" onchange="attendanceDate=this.value; renderView();" />
+          <select class="select" onchange="attendanceGroupId=this.value; renderView();">
+            <option value="all">كل الطلاب</option>
+            ${state.groups.map(g => `<option value="${g.id}" ${attendanceGroupId===g.id?"selected":""}>${escapeHtml(g.name)}</option>`).join("")}
+          </select>
+        </div>
+      </div>
+      ${list.map(st => {
+        const rec = state.attendance.find(a => a.studentId === st.id && a.date === attendanceDate);
+        const status = rec ? rec.status : null;
+        const prog = getMonthlyProgressiveSummary(st.id, ym);
+        const badge = status==="present"?`<span class="pill pill-emerald">✅ حاضر</span>`:status==="late"?`<span class="pill pill-amber">⏰ متأخر</span>`:status==="absent"?`<span class="pill pill-rose">❌ غائب</span>`:`<span class="pill pill-neutral">لم يُسجل</span>`;
+        return `
+          <div class="card">
+            <div class="item-top">
+              <div><div class="card-title">${escapeHtml(st.name)} <span class="pill pill-sky">${escapeHtml(getGroupName(st.groupId))}</span></div></div>
+              ${badge}
+            </div>
+            ${prog ? `
+              <div class="progressive-box">
+                <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:4px;">
+                  <span>الحصة: <strong>${formatMoney(prog.sessionShare)}</strong> (${prog.accruedCount}/${prog.totalSessions} حصة)</span>
+                  <span style="color:var(--gold);">متبقي لاكتمال الشهر: <strong>${formatMoney(prog.remainingToAccrue)}</strong></span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="width:${prog.pct}%;"></div></div>
+              </div>
+            ` : ""}
+            <div class="item-actions" style="margin-top:10px;">
+              <button class="btn btn-sm ${status==="present"?"btn-gold":"btn-emerald"}" onclick="toggleAttendance('${st.id}','present')">${status==="present"?"↩️ إلغاء الحضور":"✅ حاضر"}</button>
+              <button class="btn btn-sm ${status==="late"?"btn-gold":"btn-amber"}" onclick="toggleAttendance('${st.id}','late')">${status==="late"?"↩️ إلغاء التأخير":"⏰ متأخر"}</button>
+              <button class="btn btn-sm ${status==="absent"?"btn-gold":"btn-rose"}" onclick="toggleAttendance('${st.id}','absent')">${status==="absent"?"↩️ إلغاء الغياب":"❌ غائب"}</button>
+            </div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+function toggleAttendance(sid, status) {
+  const ym = (attendanceDate || todayISO()).slice(0, 7);
+  const idx = state.attendance.findIndex(a => a.studentId === sid && a.date === attendanceDate);
+  if (idx > -1 && state.attendance[idx].status === status) {
+    state.attendance.splice(idx, 1);
+  } else if (idx > -1) {
+    state.attendance[idx].status = status;
+  } else {
+    state.attendance.push({ id: uid("att"), studentId: sid, date: attendanceDate, status, lateMinutes: 0, note: "" });
+  }
+  const st = state.students.find(s => s.id === sid);
+  const b = getEffectiveStudentBilling(st);
+  if (b.billingType === "monthly") {
+    recomputeProgressiveMonthlyDues(sid, ym);
+  } else {
+    const autoId = `auto_att_${sid}_${attendanceDate}`;
+    state.transactions = state.transactions.filter(t => t.id !== autoId);
+    const nowRec = state.attendance.find(a => a.studentId === sid && a.date === attendanceDate);
+    if (nowRec && (nowRec.status === "present" || nowRec.status === "late") && Number(b.fee) > 0) {
+      state.transactions.push({ id: autoId, type: "due", studentId: sid, groupId: st.groupId || "", amount: Number(b.fee), date: attendanceDate, note: `مستحق حصة (${b.groupName})` });
+    }
+  }
+  saveState(); renderView();
+}
+
+/* === 6. FINANCE VIEW === */
+let financeMonthFilter = currentMonthYM(), financeSelectedDate = todayISO();
+function renderFinanceView() {
+  const ym = financeMonthFilter || currentMonthYM();
+  const list = state.transactions.filter(t => (t.date || "").startsWith(ym)).sort((a,b) => (b.date||"").localeCompare(a.date||""));
+  let due = 0, paid = 0, exp = 0;
+  list.forEach(t => { const a = Number(t.amount||0); if (t.type==="due") due+=a; if (t.type==="payment") paid+=a; if (t.type==="expense") exp+=a; });
+  return `
+    <div class="section-stack">
+      <div class="card card-gold">
+        <div class="card-header-row"><div class="card-title">💰 الإدارة المالية (${ym})</div></div>
+        <div class="grid-3">
+          <button class="btn btn-amber" onclick="openTxModal('due')">➕ مستحق</button>
+          <button class="btn btn-emerald" onclick="openTxModal('payment')">💵 دفعة</button>
+          <button class="btn btn-rose" onclick="openTxModal('expense')">📤 مصروف</button>
+        </div>
+        <div class="grid-2" style="margin-top:8px;">
+          <input type="month" class="input" value="${ym}" onchange="financeMonthFilter=this.value||currentMonthYM(); renderView();" />
+          <button class="btn btn-dark" onclick="exportFinanceCsv()">📥 تصدير CSV</button>
+        </div>
+      </div>
+      <div class="grid-4">
+        <div class="stat-box"><span class="stat-lbl">مستحقات</span><span class="stat-val" style="font-size:16px; color:var(--amber);">${formatMoney(due)}</span></div>
+        <div class="stat-box"><span class="stat-lbl">مدفوعات</span><span class="stat-val" style="font-size:16px; color:var(--emerald);">${formatMoney(paid)}</span></div>
+        <div class="stat-box"><span class="stat-lbl">مصروفات</span><span class="stat-val" style="font-size:16px; color:var(--rose);">${formatMoney(exp)}</span></div>
+        <div class="stat-box"><span class="stat-lbl">الصافي</span><span class="stat-val" style="font-size:16px; color:var(--gold);">${formatMoney(paid-exp)}</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="margin-bottom:10px;">سجل حركات الشهر (${list.length})</div>
+        ${list.length===0 ? `<div class="muted">لا توجد حركات في هذا الشهر</div>` : list.map(t => `
+          <div class="item-row" style="margin-bottom:8px;">
+            <div class="item-top">
+              <div>
+                <span class="pill ${t.type==="due"?"pill-amber":t.type==="payment"?"pill-emerald":"pill-rose"}">${t.type==="due"?"مستحق":t.type==="payment"?"دفعة":"مصروف"}</span>
+                <strong style="margin-right:6px;">${formatMoney(t.amount)}</strong> • <span class="muted">${escapeHtml(t.date)}</span>
+                <div class="muted">${t.studentId?escapeHtml(getStudentName(t.studentId)):"عام"} — ${escapeHtml(t.note||"")}</div>
+              </div>
+              <button class="btn btn-sm btn-rose" onclick="deleteTx('${t.id}')">🗑️</button>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+    </div>
+  `;
+}
+function openTxModal(type) {
+  openFormModal(type==="due"?"إضافة مستحق":type==="payment"?"تسجيل دفعة":"إضافة مصروف", `
+    <form onsubmit="saveTx(event, '${type}')">
+      ${type!=="expense" ? `<div class="form-group"><label class="form-label">الطالب *</label><select id="tx-st" class="select" required>${state.students.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join("")}</select></div>` : ""}
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">المبلغ (ج.م) *</label><input type="number" id="tx-amt" class="input" required min="0.5" step="0.5" /></div>
+        <div class="form-group"><label class="form-label">التاريخ *</label><input type="date" id="tx-dt" class="input" required value="${todayISO()}" /></div>
+      </div>
+      <div class="form-group"><label class="form-label">البيان</label><input id="tx-note" class="input" /></div>
+      <button type="submit" class="btn btn-gold btn-block">حفظ</button>
+    </form>
+  `);
+}
+function saveTx(ev, type) {
+  ev.preventDefault();
+  const amount = Number(document.getElementById("tx-amt").value || 0);
+  const date = document.getElementById("tx-dt").value || todayISO();
+  const note = document.getElementById("tx-note").value.trim();
+  const studentId = type !== "expense" ? document.getElementById("tx-st").value : "";
+  const st = state.students.find(s => s.id === studentId);
+  state.transactions.push({ id: uid("tx"), type, studentId, groupId: st ? st.groupId : "", amount, date, note: note || (type==="due"?"مستحق":type==="payment"?"دفعة":"مصروف") });
+  saveState(); closeModal("form-modal"); renderView(); showToast("تم حفظ الحركة", "emerald");
+}
+function deleteTx(id) { state.transactions = state.transactions.filter(t => t.id !== id); saveState(); renderView(); }
+function exportFinanceCsv() {
+  const ym = financeMonthFilter || currentMonthYM();
+  const rows = [["التاريخ","النوع","المبلغ","الطالب","البيان"], ...state.transactions.filter(t => (t.date||"").startsWith(ym)).map(t => [t.date, t.type, t.amount, t.studentId?getStudentName(t.studentId):"عام", t.note||""])];
+  const blob = new Blob(["﻿"+rows.map(r => r.map(c => `"${String(c??"").replace(/"/g,'""')}"`).join(",")).join("\n")], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `AlMuhtarif_Finance_${ym}.csv`; a.click();
+  showToast("تم تصدير CSV", "emerald");
+}
+
+/* === 7. SETTINGS VIEW === */
+function renderSettingsView() {
+  const m = state.meta;
+  return `
+    <div class="section-stack">
+      <div class="card card-gold">
+        <div class="card-title" style="margin-bottom:10px;">🔥 المزامنة السحابية عبر Firebase Realtime Database</div>
+        <div class="form-group">
+          <label class="form-label">رابط قاعدة البيانات (Database URL)</label>
+          <input type="url" dir="ltr" class="input" value="${escapeHtml(m.firebaseDbUrl||"")}" placeholder="https://your-project-default-rtdb.firebaseio.com" onchange="state.meta.firebaseDbUrl=this.value.trim(); saveState(false); renderView();" />
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">مفتاح المزامنة / المستخدم</label>
+            <input type="text" dir="ltr" class="input" value="${escapeHtml(m.firebaseSyncKey||"default")}" placeholder="default" onchange="state.meta.firebaseSyncKey=this.value.trim()||'default'; saveState(false);" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">رمز الحماية (اختياري Auth Token)</label>
+            <input type="password" dir="ltr" class="input" value="${escapeHtml(m.firebaseAuthToken||"")}" placeholder="اتركه فارغاً إن لم يوجد" onchange="state.meta.firebaseAuthToken=this.value.trim(); saveState(false);" />
+          </div>
+        </div>
+        <div class="check-row" style="padding:8px 0; margin-bottom:8px;">
+          <div>
+            <div style="font-size:13px; font-weight:700;">مزامنة تلقائية في الخلفية عند كل تعديل</div>
+            <div class="form-hint">${escapeHtml(m.lastSyncStatus||"")}</div>
+          </div>
+          <button type="button" class="custom-check ${m.autoFirebaseSync?"checked":""}" onclick="state.meta.autoFirebaseSync=!state.meta.autoFirebaseSync; saveState(false); renderView();">${m.autoFirebaseSync?"✓":""}</button>
+        </div>
+        <div class="grid-2">
+          <button type="button" class="btn btn-gold" ${isFirebaseBusy?"disabled":""} onclick="uploadBackupToFirebase(true).catch(e=>showToast(e.message,'rose'))">${isFirebaseBusy?"⏳ جاري...":"☁️ رفع إلى Firebase"}</button>
+          <button type="button" class="btn btn-emerald" ${isFirebaseBusy?"disabled":""} onclick="restoreBackupFromFirebase().catch(e=>showToast(e.message,'rose'))">⬇️ استعادة من Firebase</button>
+        </div>
+      </div>
+
+      
+      <div class="card">
+        <div class="card-title" style="margin-bottom:10px;">🔔 إشعارات الهاتف الفعلية (System Notifications)</div>
+        <div class="muted" style="margin-bottom:10px;">
+          الحالة الحالية: <strong>${("Notification" in window) ? (Notification.permission === "granted" ? "✅ مفعّل ومصرّح" : Notification.permission === "denied" ? "❌ محظور من المتصفح" : "⏳ لم يُطلب الإذن بعد") : "غير مدعوم في هذا المتصفح"}</strong>
+        </div>
+        <div class="grid-2">
+          <button type="button" class="btn btn-gold" onclick="requestNotificationPermissionUI()">🔔 طلب / تفعيل الإذن</button>
+          <button type="button" class="btn btn-emerald" onclick="testSystemNotificationNow()">📲 اختبار إشعار على الهاتف</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:10px;">🔐 قفل التطبيق (تجزئة SHA-256)</div>
+        <div class="grid-2">
+          <input type="text" inputmode="numeric" maxlength="4" id="new-pin-inp" class="input" placeholder="رمز PIN جديد (4 أرقام)" />
+          <button class="btn btn-gold" onclick="saveNewPin()">حفظ وتفعيل القفل</button>
+        </div>
+        <button class="btn btn-dark btn-block" style="margin-top:8px;" onclick="lockApp()">🔒 قفل التطبيق الآن</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:10px;">🎨 المظهر واللون الذهبي</div>
+        <div class="palette-grid">
+          ${PALETTES.map(p => `<button class="palette-card ${m.paletteId===p.id?"active":""}" onclick="selectPalette('${p.id}')"><div class="dots-row">${p.dots.map(c => `<span class="color-dot" style="background:${c};"></span>`).join("")}</div><span>${p.label}</span></button>`).join("")}
+        </div>
+        <div class="form-group" style="margin-top:10px;">
+          <label class="form-label">درجة الذهبي</label>
+          <select class="select" onchange="updateGoldShade(this.value)">${GOLD_SHADES.map(g => `<option value="${g.hex}" ${m.goldHex===g.hex?"selected":""}>${g.label}</option>`).join("")}</select>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:10px;">💾 تصدير واستيراد محلي (JSON)</div>
+        <div class="grid-2">
+          <button class="btn btn-dark" onclick="exportJsonBackup()">⬇️ تصدير JSON</button>
+          <button class="btn btn-dark" onclick="document.getElementById('imp-json').click()">⬆️ استيراد JSON</button>
+          <button class="btn btn-dark" style="grid-column: 1 / -1; margin-top: 4px;" onclick="runDataIntegrityCheck()">🩺 فحص سلامة البيانات المحلية</button>
+          <input type="file" id="imp-json" accept=".json,application/json" style="display:none;" onchange="importJsonFile(event)" />
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+async function saveNewPin() {
+  const v = (document.getElementById("new-pin-inp").value || "").replace(/[^0-9]/g, "");
+  if (v.length !== 4) return showToast("أدخل 4 أرقام بالضبط", "rose");
+  state.meta.pinHash = await hashPin(v);
+  state.meta.pinLockEnabled = true;
+  saveState(false);
+  showToast("✅ تم تشفير وحفظ رمز PIN بنجاح", "emerald");
+}
+function exportJsonBackup() {
+  const blob = new Blob([JSON.stringify(buildBackupPayload(), null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `AlMuhtarif_V1_Backup_${todayISO()}.json`; a.click();
+  showToast("تم تصدير النسخة الاحتياطية", "emerald");
+}
+function importJsonFile(ev) {
+  const f = ev.target.files && ev.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const p = JSON.parse(r.result); const s = p.data || p;
+      state.groups = Array.isArray(s.groups) ? s.groups : [];
+      state.students = Array.isArray(s.students) ? s.students : [];
+      state.attendance = Array.isArray(s.attendance) ? s.attendance : [];
+      state.transactions = Array.isArray(s.transactions) ? s.transactions : [];
+      saveState(false); renderView(); showToast("تم استيراد البيانات بنجاح", "emerald");
+    } catch (e) { showToast("ملف JSON غير صالح", "rose"); }
+  };
+  r.readAsText(f);
+}
+
+function runDataIntegrityCheck() {
+  const issues = [];
+  if (!Array.isArray(state.groups)) issues.push("بيانات المجموعات غير صالحة");
+  if (!Array.isArray(state.students)) issues.push("بيانات الطلاب غير صالحة");
+  if (!Array.isArray(state.attendance)) issues.push("سجل الحضور غير صالح");
+  if (!Array.isArray(state.transactions)) issues.push("السجل المالي غير صالح");
+  const orphanStudents = state.students.filter(s => s.groupId && !state.groups.some(g => g.id === s.groupId)).length;
+  const orphanAtt = state.attendance.filter(a => !state.students.some(s => s.id === a.studentId)).length;
+  const orphanTx = state.transactions.filter(t => t.studentId && !state.students.some(s => s.id === t.studentId)).length;
+  if (orphanStudents > 0) issues.push(`يوجد ${orphanStudents} طالب مرتبط بمجموعة محذوفة`);
+  if (orphanAtt > 0) issues.push(`يوجد ${orphanAtt} سجل حضور لطالب محذوف`);
+  if (orphanTx > 0) issues.push(`يوجد ${orphanTx} حركة مالية لطالب محذوف`);
+
+  const msg = issues.length === 0
+    ? "✅ جميع البيانات سليمة ومترابطة تماماً بدون أي أخطاء!"
+    : "⚠️ تم رصد الملاحظات التالية:\n• " + issues.join("\n• ");
+
+  openFormModal("🩺 فحص سلامة البيانات المحلية", `
+    <div class="section-stack">
+      <div class="card" style="background: var(--bg-input); border-color: ${issues.length === 0 ? "var(--emerald)" : "var(--amber)"};">
+        <div style="white-space: pre-wrap; line-height: 1.8; font-size: 13.5px;">${escapeHtml(msg)}</div>
+      </div>
+      <div class="grid-2">
+        <div class="stat-box"><span class="stat-lbl">المجموعات</span><span class="stat-val">${state.groups.length}</span></div>
+        <div class="stat-box"><span class="stat-lbl">الطلاب</span><span class="stat-val">${state.students.length}</span></div>
+        <div class="stat-box"><span class="stat-lbl">الحضور</span><span class="stat-val">${state.attendance.length}</span></div>
+        <div class="stat-box"><span class="stat-lbl">المالية</span><span class="stat-val">${state.transactions.length}</span></div>
+      </div>
+      <button type="button" class="btn btn-gold btn-block" onclick="closeModal('form-modal')">إغلاق</button>
+    </div>
+  `);
+}
+
+function showFatalErrorFallback(container, contextLabel, err) {
+  const message = (err && (err.message || String(err))) || "خطأ غير معروف";
+  const stack = (err && err.stack) ? String(err.stack).slice(0, 600) : "";
+  const safeHtml = `
+    <div class="section-stack">
+      <div class="card" style="border-color: rgba(244, 63, 94, 0.65); background: rgba(244, 63, 94, 0.08);">
+        <div class="card-title" style="color: #fb7185; margin-bottom: 8px;">⚠️ حدث خطأ أثناء عرض الواجهة (${escapeHtml(contextLabel)})</div>
+        <div class="muted" style="margin-bottom: 10px; line-height: 1.7;">
+          تم التقاط الخطأ لحماية التطبيق من الشاشة الفارغة. يمكنك إعادة المحاولة أو فتح الإعدادات أو تصفير التخزين المحلي إذا كانت البيانات تالفة.
+        </div>
+        <div dir="ltr" style="background: rgba(0,0,0,0.28); border: 1px solid rgba(244,63,94,0.35); border-radius: 10px; padding: 10px; font-family: monospace; font-size: 12px; color: #fecdd3; white-space: pre-wrap; word-break: break-word; margin-bottom: 12px;">${escapeHtml(message)}${stack ? "\n\n" + escapeHtml(stack) : ""}</div>
+        <div class="grid-2" style="margin-bottom: 8px;">
+          <button type="button" class="btn btn-gold" onclick="renderView()">🔄 إعادة المحاولة</button>
+          <button type="button" class="btn btn-dark" onclick="switchTab('settings');">⚙️ فتح الإعدادات</button>
+        </div>
+        <button type="button" class="btn btn-rose btn-block" onclick="safeResetLocalStorage()">🗑️ تصفير البيانات المحلية التالفة وإعادة التشغيل</button>
+      </div>
+    </div>
+  `;
+  if (container) {
+    container.innerHTML = safeHtml;
+  } else {
+    const main = document.getElementById("main-view") || document.body;
+    main.innerHTML = safeHtml;
+  }
+}
+
+function safeResetLocalStorage() {
+  try {
+    window.localStorage.removeItem(STORAGE_KEY);
+    window.localStorage.removeItem(QUEUE_STORAGE_KEY);
+  } catch (e) {}
+  state = createEmptyState();
+  activeTab = "home";
+  applyAppearance();
+  renderView();
+  showToast("تم تصفير البيانات المحلية وإعادة التشغيل بنجاح", "emerald");
+}
+
+window.addEventListener("error", function(ev) {
+  const main = document.getElementById("main-view");
+  if (main && !main.innerHTML.trim()) {
+    showFatalErrorFallback(main, "window.error", ev.error || new Error(ev.message || "Runtime error"));
+  }
+});
+
+window.addEventListener("unhandledrejection", function(ev) {
+  const msg = (ev && ev.reason && (ev.reason.message || String(ev.reason))) || "Unhandled Promise Rejection";
+  showToast("⚠️ " + msg, "rose");
+});
+
+function renderView() {
+  const el = document.getElementById("main-view");
+  if (!el) return;
+  try {
+    if (activeTab === "home") el.innerHTML = renderHomeView();
+    else if (activeTab === "groups") el.innerHTML = renderGroupsView();
+    else if (activeTab === "schedule") el.innerHTML = renderScheduleView();
+    else if (activeTab === "students") el.innerHTML = renderStudentsView();
+    else if (activeTab === "attendance") el.innerHTML = renderAttendanceView();
+    else if (activeTab === "finance") el.innerHTML = renderFinanceView();
+    else if (activeTab === "settings") el.innerHTML = renderSettingsView();
+    else el.innerHTML = renderHomeView();
+  } catch (err) {
+    console.error("renderView failed:", err);
+    showFatalErrorFallback(el, "تبويب: " + activeTab, err);
+  }
+}
+
+(function init() {
+  try {
+    applyAppearance();
+    renderView();
+    initSystemNotifications();
+  } catch (err) {
+    console.error("init failed:", err);
+    showFatalErrorFallback(document.getElementById("main-view"), "init", err);
+  }
+})();
+</script>
+</body>
+</html>
